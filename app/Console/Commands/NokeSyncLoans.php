@@ -182,10 +182,6 @@ class NokeSyncLoans extends Command
             $userIds = join(",", $data->userIds);
             Log::info("Updating $groupName with $userIds");
 
-            if ($this->pretend) {
-                continue;
-            }
-
             $this->service->updateGroup($data);
         }
     }
