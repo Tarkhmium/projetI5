@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Artisan;
 
-class PersonalAccessClient extends Migration
+class CreatePersonalAccessClient extends Migration
 {
     /**
      * Run the migrations.
