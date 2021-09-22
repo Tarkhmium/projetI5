@@ -20,12 +20,12 @@
                   v-model="item.opt_in_newsletter"
                   @click="emitOptIn"
                 />
-                 J'aimerais recevoir des nouvelles de Solon (activités, fonctionnalitées, etc.).
+                 J'aimerais recevoir des nouvelles de Solon (activités, fonctionnalités, etc.).
               </label>
             </fieldset>
 
             <p>
-              <small>Tous les communications de Solon sont propres aux différentes actions citoyennes de votre quartier. Vous pouvez vous désinscrire &agrave; tout moment.
+              <small>Toutes les communications de Solon sont propres aux différentes actions citoyennes de votre quartier. Vous pouvez vous désinscrire &agrave; tout moment.
               </small>
             </p>
           </div>
