@@ -56,13 +56,6 @@
 
         <hr />
 
-        <b-alert variant="warning" show>
-          Les données que vous entrez sont partagées avec l'équipe de LocoMotion et Desjardins
-          Assurances. On partage également votre courriel et numéro de téléphone avec votre comité
-          de voisinage et les personnes avec qui vous faites des prêts/emprunts. Consultez notre
-          <a href="/privacy" target="_blank">politique de confidentialité</a>.
-        </b-alert>
-
         <b-row>
           <b-col>
             <forms-validated-input
@@ -123,9 +116,18 @@
               v-model="user.postal_code"
             />
           </b-col>
-        </b-row>
 
+          
+
+        </b-row>
+  
         <slot />
+
+        <b-alert variant="warning" show>
+          <strong>Nous traitons vos données avec soin</strong><br>
+          LocoMotion et Solon aspirent à traiter vos données avec respect et transparence. Pour en savoir plus, consultez
+          <a href="/privacy" target="_blank"> notre politique de confidentialité</a>.
+        </b-alert>
 
         <div class="form__buttons" v-if="!hideButtons">
           <b-button-group v-if="showReset">
@@ -140,6 +142,9 @@
             {{ $t("enregistrer") | capitalize }}
           </b-button>
         </div>
+
+
+        
       </b-form>
     </validation-observer>
   </div>
