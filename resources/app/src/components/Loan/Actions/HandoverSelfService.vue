@@ -265,7 +265,7 @@ export default {
 
       strParts.push(`Trajet: ${currency(this.item.actual_price || 0)}`); // eslint-disable-line no-irregular-whitespace
       if (this.item.actual_insurance > 0) {
-        strParts.push(`Assurance: ${currency(this.item.actual_insurance || 0)}`); // eslint-disable-line no-irregular-whitespace
+        strParts.push(` + Assurance: ${currency(this.item.actual_insurance || 0)}`); // eslint-disable-line no-irregular-whitespace
       }
 
       const platformTip = parseFloat(this.item.final_platform_tip || this.action.platform_tip, 10);
