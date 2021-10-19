@@ -78,7 +78,7 @@ export default {
           return acc && !!state[collection].form;
         }
 
-        return acc;
+        return acc && (!state[collection] || !!state[collection].loaded);
       }, true);
     },
   },
