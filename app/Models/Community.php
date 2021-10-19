@@ -217,6 +217,11 @@ SQL;
         }, $this->area);
     }
 
+    public function getCenterAttribute()
+    {
+        return get_centroid_of_polygon($this->area);
+    }
+
     public function getCenterGoogleAttribute()
     {
         if (!$this->center) {
