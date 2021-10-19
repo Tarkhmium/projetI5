@@ -27,7 +27,7 @@
     >
       <b-row no-gutters>
         <b-col>
-          <div v-if="community.users">
+          <div v-if="users">
             <b-container class="community__users-legend">
               <b-row>
                 <b-col>
@@ -51,7 +51,7 @@
                 <div class="community__users__slider" ref="users">
                   <span class="community__users__slider__spacer" />
                   <user-card
-                    v-for="user in community.users"
+                    v-for="user in users"
                     :key="user.id"
                     :user="user"
                     :is-admin="isAdminOfCommunity(community)"
@@ -151,6 +151,15 @@ export default {
     "svg-arrow": Arrow,
     UserCard,
   },
+  data() {
+    return {
+      currentPage: 0,
+      users: [],
+    };
+  },
+  mounted() {
+    this.currentPage = 0;
+  },
   computed: {
     borough() {
       return this.community.type === "borough" ? this.community : this.community.parent;
@@ -170,18 +179,50 @@ export default {
     },
   },
   methods: {
+    async fetchUsers() {
+      this.currentPage += 1;
+
+      if (this.currentPage === 1) {
+        this.users = [];
+      }
+
+      const {
+        data: { data },
+      } = await this.axios.get("/users", {
+        params: {
+          "communities.id": this.community.id,
+          fields: "id,full_name,avatar.*,description,owner.id,tags.*",
+          per_page: 20,
+          page: this.currentPage,
+        },
+      });
+
+      console.log(data);
+      this.users = this.users.concat(data);
+    },
     async reload() {
       this.reloading = true;
       await this.loadDataRoutesData(this, this.$route);
       this.reloading = false;
     },
     slideUsers(increment) {
+      if (increment > 0) {
+        this.fetchUsers();
+      }
+
       const { scrollLeft } = this.$refs.users;
       this.$refs.users.scroll({
         top: 0,
         left: scrollLeft + increment,
         behavior: "smooth",
       });
+    },
+  },
+  watch: {
+    routeDataLoaded(loaded) {
+      if (loaded) {
+        this.fetchUsers();
+      }
     },
   },
 };
