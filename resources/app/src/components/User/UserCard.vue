@@ -89,7 +89,6 @@ export default {
 
   &__tags {
     position: absolute;
-    top: -8px;
     left: -8px;
 
     .badge {
