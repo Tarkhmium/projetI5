@@ -1,5 +1,6 @@
 {
-    "overrides": [
+   "trailingComma": "all", 
+   "overrides": [
         {
             "files": "*.blade.php",
             "options": {
