@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\File;
 use Intervention\Image\ImageManager;
 use Laravel\Passport\Token;
 use Storage;
+use App\Services\MattermostNotificationsService as MattermostNotifications;
 
 class Image extends BaseModel
 {
@@ -206,6 +207,18 @@ class Image extends BaseModel
                 $model->path = $imagePath;
             }
         });
+
+        // For every save
+        self::saved(function ($model) {
+            if ($model->field == "proof" && $model->user) {
+                MattermostNotifications::send(
+                    "Une nouvelle preuve de résidence vient d'être sousmise par " .
+                        $model->user->full_name .
+                        " " .
+                        $model->user->admin_link
+                );
+            }
+        });
     }
 
     protected $hidden = ["imageable", "imageable_type", "imageable_id"];
@@ -219,10 +232,7 @@ class Image extends BaseModel
 
     public function user()
     {
-        return $this->belongsTo(
-            User::class,
-            "imageable_id"
-        )->whereImageableType(User::class);
+        return $this->belongsTo(User::class, "imageable_id"); //->whereImageableType(User::class);
     }
 
     public function communityUser()
