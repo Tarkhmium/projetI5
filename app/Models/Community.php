@@ -23,14 +23,14 @@ class Community extends BaseModel
         "description" => "nullable",
         "long_description" => "nullable",
         "area" => "nullable",
-        "type" => ["nullable", "in:private,neighborhood,borough"],
+        "type" => ["nullable", "in:private,borough"],
         "parent_id" => ["nullable", "exists:communities,id", "different:id"],
     ];
 
     public static $filterTypes = [
         "id" => "number",
         "name" => "text",
-        "type" => ["neighborhood", "borough", "private"],
+        "type" => ["borough", "private"],
         "parent.name" => "text",
     ];
 
