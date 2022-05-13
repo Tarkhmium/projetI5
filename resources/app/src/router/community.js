@@ -1,6 +1,7 @@
 import Community from "@/views/Community.vue";
 import CommunityDashboard from "@/views/community/Dashboard.vue";
 import CommunityView from "@/views/community/CommunityView.vue";
+import LoanableSearch from "@/views/community/LoanableSearch.vue";
 
 export default {
   path: "/community",
@@ -57,6 +58,28 @@ export default {
         auth: true,
         title: "titles.find_vehicle",
         slug: "loanables",
+        data: {
+          loanables: {
+            retrieve: {
+              fields:
+                "id,type,name,position_google,available,owner.user.id,owner.user.name,owner.user.full_name,owner.user.avatar,image.*",
+              per_page: 100,
+            },
+          },
+          loans: {
+            loadEmpty: {},
+          },
+        },
+      },
+    },
+    {
+      path: ":loanable-search",
+      name: "loanable-search",
+      component: LoanableSearch,
+      props: true,
+      meta: {
+        auth: true,
+        title: "titles.find_vehicle",
         data: {
           loanables: {
             retrieve: {

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <symbol id="burger" viewBox="0 0 48 48">
+    <title>Menu</title>
+    <line x1="6" x2="42" y1= "9" y2= "9" />
+    <line x1="6" x2="42" y1="24" y2="24" />
+    <line x1="6" x2="42" y1="39" y2="39" />
+  </symbol>
+
+  <symbol id="prev" viewBox="0 0 48 48">
+    <title>Previous</title>
+    <path d="M33,6 l-18,18 l18,18"></path>
+  </symbol>
+  <symbol id="first" viewBox="0 0 48 48">
+    <title>First</title>
+    <path d="M39,6 l-18,18 l18,18"></path>
+    <line x1="9" x2="9" y1="6" y2="42" />
+  </symbol>
+  <symbol id="first-alt" viewBox="0 0 48 48">
+    <title>First</title>
+    <path d="M42,6 l-18,18 l18,18"></path>
+    <path d="M24,6 l-18,18 l18,18"></path>
+  </symbol>
+  <symbol id="next" viewBox="0 0 48 48">
+    <title>Next</title>
+    <path d="M15,6 l18,18 l-18,18"></path>
+  </symbol>
+  <symbol id="last" viewBox="0 0 48 48">
+    <title>Last</title>
+    <path d="M9,6 l18,18 l-18,18"></path>
+    <line x1="39" x2="39" y1="6" y2="42" />
+  </symbol>
+  <symbol id="last-alt" viewBox="0 0 48 48">
+    <title>Last</title>
+    <path d="M6,6 l18,18 l-18,18"></path>
+    <path d="M24,6 l18,18 l-18,18"></path>
+  </symbol>
+
+  <symbol id="more" viewBox="0 0 48 48">
+    <title>More</title>
+    <line x1="12" x2="36" y1="24" y2="24" />
+    <line x1="24" x2="24" y1="12" y2="36" />
+  </symbol>
+  <symbol id="less" viewBox="0 0 48 48">
+    <title>Less</title>
+    <line x1="12" x2="36" y1="24" y2="24" />
+  </symbol>
+
+  <symbol id="up" viewBox="0 0 48 48">
+    <title>Up</title>
+    <path d="M12,24 l12,-12 l12,12 z"></path>
+  </symbol>
+  <symbol id="right" viewBox="0 0 48 48">
+    <title>Right</title>
+    <path d="M24,12 l12,12 l-12,12 z"></path>
+  </symbol>
+  <symbol id="down" viewBox="0 0 48 48">
+    <title>Down</title>
+    <path d="M12,24 l12,12 l12,-12 z"></path>
+  </symbol>
+  <symbol id="left" viewBox="0 0 48 48">
+    <title>Left</title>
+    <path d="M24,12 l-12,12 l12,12 z"></path>
+  </symbol>
+
+  <symbol id="up-down" viewBox="0 0 48 48">
+    <title>Up-down</title>
+    <path d="M12,18 l12,-12 l12,12 z"></path>
+    <path d="M12,30 l12,12 l12,-12 z"></path>
+  </symbol>
+
+  <symbol id="today" viewBox="0 0 48 48">
+    <title>Today</title>
+    <circle cx="24" cy="24" r="6"></circle>
+    <line x1="28.225988352621" x2="29.352918579987" y1="38.392394604217" y2="42.230366498675"></line>
+    <line x1="37.887287850313" x2="41.590564610397" y1="29.669500521434" y2="31.181367327149"></line>
+    <line x1="37.091176347673" x2="40.582156707052" y1="16.677356909276" y2="14.724652085083"></line>
+    <line x1="26.437142043903" x2="27.087046588944" y1="9.1993128991307" y2="5.2524630055655"></line>
+    <line x1="13.947890072437" x2="11.267327425086" y1="12.866488154936" y2="9.8975516629189"></line>
+    <line x1="9.0280819020995" x2= "5.035570409326" y1="24.917424912328" y2="25.162071555615"></line>
+    <line x1="15.382433430953" x2="13.084415679207" y1="36.277521998679" y2="39.551527864993"></line>
+    <line x1="28.225988352621" x2="29.352918579987" y1="38.392394604217" y2="42.230366498675"></line>
+  </symbol>
+
+  <symbol id="calendar" viewBox="0 0 48 48">
+    <title>Calendar</title>
+
+    <path d="M6,6 l36,0 l0,36 l-36,0 z"></path>
+
+    <line x1="17.5" x2="18.5" y1="12" y2="12"></line>
+    <line x1="29.5" x2="30.5" y1="12" y2="12"></line>
+
+    <text x="24" y="28.5" dominant-baseline="middle" text-anchor="middle">11</text>
+  </symbol>
+
+  <symbol id="close" viewBox="0 0 48 48">
+    <title>Close</title>
+    <line x1="6" x2="42" y1= "6" y2="42"></line>
+    <line x1="6" x2="42" y1="42" y2= "6"></line>
+  </symbol>
+
+  <symbol id="check" viewBox="0 0 48 48">
+    <title>Check</title>
+    <line x1= "9" x2="24" y1="24" y2="36"></line>
+    <line x1="24" x2="42" y1="36" y2= "6"></line>
+  </symbol>
+
+  <symbol id="external-link" viewBox="0 0 48 48">
+    <title>External Link</title>
+    <path d="M21,6 l-15,0 l0,36 l36,0 l0,-15"></path>
+    <line x1="24" x2="42" y1="24" y2="6"></line>
+    <path d="M30,6 l12,0 l0,12"></path>
+  </symbol>
+
+  <symbol id="log-in" viewBox="0 0 48 48">
+    <title>Log in</title>
+    <path d="M18,15 l0,-9 l24,0 l0,36 l-24,0 l0,-9"></path>
+    <line x1="6" x2="30" y1="24" y2="24"></line>
+    <path d="M24,18 l6,6 l-6,6"></path>
+  </symbol>
+  <symbol id="log-out" viewBox="0 0 48 48">
+    <title>Log out</title>
+    <path d="M30,15 l0,-9 l-24,0 l0,36 l24,0 l0,-9"></path>
+    <line x1="18" x2="42" y1="24" y2="24"></line>
+    <path d="M36,18 l6,6 l-6,6"></path>
+  </symbol>
+
+  <symbol id="user-profile" viewBox="0 0 48 48">
+    <title>User Profile</title>
+    <circle cx="24" cy="15" r="9"></circle>
+    <path d="M17.63603896932107,21.36396103067893
+             a 12 12 0 0 0 0 21"></path>
+    <path d="M30.36396103067893,21.36396103067893
+             a 12 12 0 0 1 0 21"></path>
+  </symbol>
+</svg>

@@ -1,0 +1,68 @@
+.ts-icon {
+  height: 2rem;
+  width: 2rem;
+  display: block;
+  vertical-align: middle;
+
+  overflow: hidden;
+}
+.ts-icon--as-text {
+  display: inline;
+
+  height: 1em;
+  width: 1em;
+}
+
+                             /* SVG icons */
+.ts-icon,
+.ts-mobile-action__layer--outline {
+  stroke: #1779ba;
+  stroke-width: .375rem;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: transparent;
+}
+.ts-icon__container--background {
+}
+
+/*
+  Icons inside a button
+*/
+.button .ts-icon {
+  stroke:white;
+}
+
+/*
+  Action buttons.
+*/
+.ts-mobile-action {
+  width:3rem;
+  height:3rem;
+                             /* So as to absolutely position layers. */
+  position:relative;
+
+  cursor:pointer;
+}
+.ts-mobile-action svg {
+  overflow:visible;          /* Need to overload foundation.css */
+}
+.ts-mobile-action__layer {
+  position:absolute;
+  top:0;
+  left:0;
+                             /* Relative to parent. */
+  width: 100%;
+  height:100%;
+}
+.ts-mobile-action__layer--background {
+  stroke: white;
+  stroke-width: 1rem;
+  fill: white;
+  filter: drop-shadow(0 0 .25rem #a0a0a0);
+}
+.ts-mobile-action__layer--icon {
+                             /* sqrt(2) / 2 */
+  padding:.7071rem;
+}
+

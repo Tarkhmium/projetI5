@@ -80,6 +80,9 @@ Vue.component("layout-header", LayoutHeader);
 Vue.component("layout-loading", LayoutLoading);
 Vue.component("layout-page", LayoutPage);
 
+import LoanableDetailsVert from "./components/Loanable/DetailsVert.vue";
+Vue.component("loanable-details-vert", LoanableDetailsVert);
+
 // Install VeeValidate rules and localization
 Object.keys(rules).forEach((rule) => {
   extend(rule, rules[rule]);

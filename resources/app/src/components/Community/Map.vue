@@ -28,7 +28,8 @@
         @closeclick="selectedLoanable = null"
       >
         <div class="info-box-content" style="width: 270px">
-          <loanable-card v-bind="l" @select="$emit('select', l)" @test="$emit('test', l)" />
+<!--      <loanable-card v-bind="l" @select="$emit('select', l)" @test="$emit('test', l)" /> -->
+          <loanable-details-vert />
         </div>
       </gmap-info-window>
     </gmap-marker>

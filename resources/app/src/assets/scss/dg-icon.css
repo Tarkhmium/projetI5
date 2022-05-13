@@ -1,0 +1,26 @@
+.icon {
+  height: 1em;
+  width:  1em;
+}
+                             /* SVG icons */
+.icon {
+  stroke: none;
+  fill: transparent;
+}
+.icon--fill {
+  fill: currentColor;
+}
+.icon--stroke {
+  stroke: currentColor;
+}
+
+.icon--as-text {
+  display: inline;
+
+                             /* Will differ from font family to font family. */
+  position: relative;
+  top: .12em;
+
+  stroke-width: .255rem;
+}
+

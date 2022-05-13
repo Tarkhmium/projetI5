@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <symbol id="dropdown__arrow-up" viewBox="0 0 48 48">
+    <title>Up</title>
+    <polygon points="6,36 42,36 24,18"></polygon>
+  </symbol>
+  <symbol id="dropdown__arrow-down" viewBox="0 0 48 48">
+    <title>Down</title>
+    <polygon points="6,18 42,18 24,36"></polygon>
+  </symbol>
+</svg>
