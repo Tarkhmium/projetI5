@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Molotov\Transformer;
+use App\Transformers\Transformer;
 use Illuminate\Database\Eloquent\Model;
 use Molotov\Exports\BaseExport;
 
