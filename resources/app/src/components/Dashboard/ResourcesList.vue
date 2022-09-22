@@ -39,6 +39,17 @@
       </li>
 
       <li class="dashboard-resources-list__item">
+        <a
+          href="https://mailchi.mp/solon-collectif/tarifs-locomotion"
+          target="_blank"
+          class="dashboard-resources-list__item-title"
+        >
+          <img class="dashboard-resources-list__item-title-icon" src="/icons/faq.png" />
+          <span class="dashboard-resources-list__item-title-text"> Combien ça coute? </span>
+        </a>
+      </li>
+
+      <li class="dashboard-resources-list__item">
         <router-link to="/faq" class="dashboard-resources-list__item-title">
           <img class="dashboard-resources-list__item-title-icon" src="/icons/faq.png" />
           <span class="dashboard-resources-list__item-title-text"> FAQ / Contact</span>

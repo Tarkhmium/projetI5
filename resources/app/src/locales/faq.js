@@ -21,7 +21,7 @@ export default {
       {
         title: "Partager mon auto, combien je reçois?",
         content:
-          '<p>Recevez une contribution des personnes qui l’utilisent. La contribution vise à couvrir les frais réels et se base sur la distance parcourue et la durée. Il y a deux catégories d’auto, qui correspondent à des coûts différents.</p><p>Pour le détail des coûts, voir la <a href="http://bit.ly/locomotion-tarification" target="_blank">tarification LocoMotion</a>.</p>',
+          '<p>Recevez une contribution des personnes qui l’utilisent. La contribution vise à couvrir les frais réels et se base sur la distance parcourue et la durée. Il y a deux catégories d’auto, qui correspondent à des coûts différents.</p><p>Pour le détail des coûts, voir la <a href="https://mailchi.mp/solon-collectif/tarifs-locomotion" target="_blank">tarification LocoMotion</a>.</p>',
       },
       {
         title: "Quel âge faut-il pour participer?",
@@ -130,7 +130,7 @@ export default {
           {
             title: "Combien ça coûte?",
             content:
-              '<p>Pour que ça soit juste, on contribue&nbsp;:</p><ul><li>aux coûts de possession de l’auto (dépréciation, frais d’intérêt) selon la durée du trajet;</li><li>aux coûts d\'utilisation (entretien, essence, etc.) selon la distance parcourue.</li></ul><p>À ça s’ajoute l’assurance.</p><p>En gros, la formule ressemble à&nbsp;:</p><blockquote style="text-align: center;">Coût d’un emprunt = distance + durée + assurance</blockquote><p>Il y a deux catégories d’auto, qui correspondent à des coûts différents. Pour le détail des coûts, voir la <a href="http://bit.ly/locomotion-tarification" target="_blank">tarification LocoMotion</a>.</p><p>Tous autres frais encourus lors d’un emprunt sont à la charge de l’emprunteur-se (ex. pont payant, stationnement non payé, etc.)</p>',
+              '<p>Pour que ça soit juste, on contribue&nbsp;:</p><ul><li>aux coûts de possession de l’auto (dépréciation, frais d’intérêt) selon la durée du trajet;</li><li>aux coûts d\'utilisation (entretien, essence, etc.) selon la distance parcourue.</li></ul><p>À ça s’ajoute l’assurance.</p><p>En gros, la formule ressemble à&nbsp;:</p><blockquote style="text-align: center;">Coût d’un emprunt = distance + durée + assurance</blockquote><p>Il y a deux catégories d’auto, qui correspondent à des coûts différents. Pour le détail des coûts, voir la <a href="https://mailchi.mp/solon-collectif/tarifs-locomotion" target="_blank">tarification LocoMotion</a>.</p><p>Tous autres frais encourus lors d’un emprunt sont à la charge de l’emprunteur-se (ex. pont payant, stationnement non payé, etc.)</p>',
           },
           {
             title: "Comment payer l’emprunt d’une auto?",
@@ -177,7 +177,7 @@ export default {
           {
             title: "Combien je reçois lorsque je prête mon auto?",
             content:
-              '<p>Consultez le document sur la <a href="http://bit.ly/locomotion-tarification" target="_blank">tarification LocoMotion</a>.</p>',
+              '<p>Consultez le document sur la <a href="https://mailchi.mp/solon-collectif/tarifs-locomotion" target="_blank">tarification LocoMotion</a>.</p>',
           },
           {
             title: "Vérifier un prêt d'auto terminé (km, carburant, etc.)",
