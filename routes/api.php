@@ -21,7 +21,6 @@ Route::prefix("v1")->group(function () {
         Route::prefix("auth")->group(function () {
             Route::get("user", "AuthController@retrieveUser");
             Route::put("user", "AuthController@updateUser");
-            Route::put("user/submit", "AuthController@submitUser");
             Route::get("user/balance", "AuthController@getUserBalance");
             Route::put("user/balance", "AuthController@addToUserBalance");
             Route::put("user/claim", "AuthController@claimUserBalance");

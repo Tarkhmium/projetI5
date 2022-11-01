@@ -121,11 +121,6 @@ class AuthController extends RestController
         );
     }
 
-    public function submitUser(Request $request)
-    {
-        return $this->userController->submit($request, $this->auth->user()->id);
-    }
-
     public function getUserBalance(Request $request)
     {
         return $this->userController->getBalance(

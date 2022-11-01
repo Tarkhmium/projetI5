@@ -170,28 +170,6 @@ const actions = {
 
     await dispatch("loadUser");
   },
-  async submitUser({ commit }) {
-    commit("loading", true);
-
-    try {
-      const { data: user } = await Vue.axios.put(
-        "/auth/user/submit",
-        {},
-        {
-          params: {
-            fields: loadUserFields,
-          },
-        }
-      );
-
-      commit("user", user);
-
-      commit("loaded", true);
-      commit("loading", false);
-    } catch (e) {
-      throw e;
-    }
-  },
   logout({ commit }) {
     commit("token", null);
     commit("refreshToken", null);

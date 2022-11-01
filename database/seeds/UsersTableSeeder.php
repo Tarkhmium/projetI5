@@ -43,27 +43,23 @@ class UsersTableSeeder extends Seeder
                 "name" => "Propriétaire",
                 "last_name" => "Ahuntsic",
                 "description" => "Salut tout le monde :)",
-                "submitted_at" => new \DateTime(),
             ]),
             "emprunteurahuntsic@locomotion.app" => array_merge($solon, [
                 "id" => 5,
                 "name" => "Emprunteur",
                 "last_name" => "Ahuntsic",
-                "submitted_at" => new \DateTime(),
             ]),
             "proprietairepetitepatrie@locomotion.app" => array_merge($solon, [
                 "id" => 6,
                 "name" => "Propriétaire",
                 "last_name" => "Petite-Patrie",
                 "description" => "Salut tout le monde :)",
-                "submitted_at" => new \DateTime(),
             ]),
             "emprunteurpetitepatrie@locomotion.app" => array_merge($solon, [
                 "id" => 7,
                 "name" => "Emprunteur",
                 "last_name" => "Petite-Patrie",
                 "description" => "Salut tout le monde :)",
-                "submitted_at" => new \DateTime(),
             ]),
         ];
 

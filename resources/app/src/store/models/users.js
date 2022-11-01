@@ -15,7 +15,6 @@ export default new RestModule(
     exportFields: [
       "id",
       "created_at",
-      "submitted_at",
       "address",
       "date_of_birth",
       "description",

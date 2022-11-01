@@ -365,12 +365,6 @@ class User extends AuthenticatableBaseModel
         return $this->hasMany(PaymentMethod::class);
     }
 
-    public function submit()
-    {
-        $this->submitted_at = new \DateTime();
-        $this->save();
-    }
-
     public function tags()
     {
         return $this->morphToMany(Tag::class, "taggable");
@@ -511,14 +505,6 @@ class User extends AuthenticatableBaseModel
                 \DB::raw("unaccent('%$q%')")
             );
         });
-    }
-
-    public function scopeStalledAtRegistration(Builder $query)
-    {
-        return $query
-            ->whereNull("submitted_at")
-            ->whereDoesntHave("approvedCommunities")
-            ->whereNull("suspended_at");
     }
 
     public function sendPasswordResetNotification($token)

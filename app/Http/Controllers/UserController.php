@@ -6,7 +6,6 @@ use App\Events\AddedToUserBalanceEvent;
 use App\Events\ClaimedUserBalanceEvent;
 use App\Events\RegistrationSubmittedEvent;
 use App\Http\Requests\AdminRequest;
-use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\BaseRequest as Request;
 use App\Http\Requests\User\BorrowerStatusRequest;
 use App\Http\Requests\User\AddToBalanceRequest;
@@ -27,7 +26,6 @@ use Cache;
 use Mail;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Stripe;
 
@@ -300,21 +298,6 @@ class UserController extends RestController
         }
 
         return ["report" => $report];
-    }
-
-    public function submit(Request $request, $id)
-    {
-        $user = $this->repo->find($request, $id);
-
-        if (!!$user->submitted_at) {
-            return $this->respondWithMessage("Already submitted.", 200);
-        }
-
-        $user->submit();
-
-        event(new RegistrationSubmittedEvent($user));
-
-        return $this->respondWithItem($request, $user);
     }
 
     public function indexCommunities(Request $request, $userId)
