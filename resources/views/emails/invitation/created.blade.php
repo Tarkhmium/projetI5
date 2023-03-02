@@ -9,7 +9,7 @@
         margin-bottom: 32px;
     "
 >
-    Bonjour,
+    Salut,
 </p>
 
 <p
