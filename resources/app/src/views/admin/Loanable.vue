@@ -120,8 +120,17 @@
                 </template>
               </forms-builder>
             </form-section>
+           <form-section
+             v-else-if="item.type === 'bike'"
+              toggleable
+              class="mt-2"
+              section-title="Détails du vélo"
+              :inititally-visible="false"
+           >
+              <forms-builder :definition="form.bike" v-model="item" entity="bikes" />
+            </form-section>
 
-            <div class="form__section">
+            <div class="form__section" v-if="item.type === 'car'">
               <h2 id="reports">État du véhicule</h2>
               <div v-if="lastReportDate" class="mb-4">
                 <small>Date de dernière modification : {{lastReportDate | datetime}}</small>
@@ -160,10 +169,11 @@
             >
               <b-row>
                 <b-col lg="6">
-                  <forms-builder :definition="form.costs" v-model="item" entity="cars"></forms-builder>
+                  <forms-builder v-if="item.type == 'car'" :definition="form.costs.km" v-model="item" entity="cars"></forms-builder>
+                  <forms-builder v-else-if="item.type == 'bike'" :definition="form.costs.time" v-model="item" entity="bikes"></forms-builder>
                 </b-col>
                 <b-col lg="6">
-                  <loanable-balance v-if="item.balance" :loanable="item" />
+                  <loanable-balance v-if="item.type == 'car' && item.balance" :loanable="item" />
                 </b-col>
               </b-row>
             </form-section>

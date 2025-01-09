@@ -491,7 +491,7 @@ export default {
         },
         borrower_id: this.user.borrower.id,
         loanable: {...this.loanable, available: true},
-        car: this.loanable,
+        [this.loanable.type]: this.loanable,
         loanable_id: this.loanable.id,
         platform_tip: 0,
       });

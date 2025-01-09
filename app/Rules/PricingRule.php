@@ -27,6 +27,7 @@ class PricingRule implements Rule
                         "year_of_circulation" => 1999,
                         "cost_per_km" => 0.70,
                         "cost_per_month" => 30,
+                        "cost_per_hour" => 2,
                         "type" => "car",
                     ],
                     "loan" => (object) [

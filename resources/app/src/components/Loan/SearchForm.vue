@@ -8,6 +8,27 @@
           <h4 class="loan-search-form--green">à vos voisin-e-s?</h4>
         </div>
         <!---->
+        <!-- buttons to select types of vehicles -->
+        <b-form-group>
+          <b-form-checkbox-group
+            buttons
+            :disabled="loading"
+            class="loanable-buttons"
+            id="loanable_type"
+            :checked="selectedLoanableTypes"
+            @change="emitLoanableTypes"
+          >
+            <b-checkbox value="car" :disabled="!canLoanCar">
+              <svg-car />
+              <div>Auto</div>
+            </b-checkbox>
+            <b-checkbox value="bike">
+              <svg-bike />
+              <div>Vélo</div>
+            </b-checkbox>
+          </b-form-checkbox-group>
+        </b-form-group>
+        <!---->
         <div v-if="form">
           <div v-if="item.departure_at">
             <!-- field start time -->

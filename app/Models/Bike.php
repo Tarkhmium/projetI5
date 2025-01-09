@@ -13,7 +13,23 @@ class Bike extends Loanable
         "name" => ["required"],
         "size" => ["required"],
         "type" => ["required", "in:bike"],
+        "cost_per_km" => ["numeric", "present", "min:0"],
+        "cost_per_month" => ["numeric", "present", "min:0"],
+        "owner_compensation" => ["numeric", "present", "min:0"],
+        "cost_per_hour" => ["numeric", "present", "min:0"],
     ];
+
+    public static function getRules($action = "", $auth = null)
+    {
+        $rules = parent::getRules($action, $auth);
+        if($action === "template") {
+            $rules["cost_per_km"][0] = "decimal";
+            $rules["cost_per_month"][0] = "decimal";
+            $rules["owner_compensation"][0] = "decimal";
+            $rules["cost_per_hour"][0] = "decimal";
+        }
+        return $rules;
+    }
 
     protected $fillable = [
         "is_self_service",
@@ -27,6 +43,10 @@ class Bike extends Loanable
         "name",
         "share_with_parent_communities",
         "size",
+        "cost_per_km",
+        "cost_per_month",
+        "owner_compensation",
+        "cost_per_hour",
     ];
 
     public static function getColumnsDefinition()

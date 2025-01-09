@@ -25,6 +25,7 @@ class Car extends Loanable
         "cost_per_km" => ["numeric", "present", "min:0"],
         "cost_per_month" => ["numeric", "present", "min:0"],
         "owner_compensation" => ["numeric", "present", "min:0"],
+        "cost_per_hour" => ["numeric", "present", "min:0"],
     ];
 
     public static function getRules($action = "", $auth = null)
@@ -78,6 +79,7 @@ class Car extends Loanable
         "cost_per_km",
         "cost_per_month",
         "owner_compensation",
+        "cost_per_hour",
     ];
 
     public $items = ["owner", "community"];
@@ -125,6 +127,11 @@ class Car extends Loanable
         return $this->hasOne(Padlock::class, "loanable_id")->where(
             \DB::raw("1 = 0")
         );
+    }
+
+    public function getCostPerHourAttribute()
+    {
+        return 0;
     }
 
     public function writeMonthlySharedExpenses($date = null, $dryrun = false)

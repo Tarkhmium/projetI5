@@ -123,6 +123,7 @@
         </div>
 
         <form-section
+          v-if="loanable.type === 'car'"
           toggleable
           class="mt-2"
           section-title="État du véhicule"
@@ -198,10 +199,11 @@
         >
           <b-row>
             <b-col lg="6">
-              <forms-builder :definition="form.costs" v-model="loanable" entity="cars"></forms-builder>
+              <forms-builder v-if="loanable.type == 'car'" :definition="form.costs.km" v-model="loanable" entity="cars"></forms-builder>
+              <forms-builder v-else-if="loanable.type == 'bike'" :definition="form.costs.time" v-model="loanable" entity="bikes"></forms-builder>
             </b-col>
             <b-col lg="6">
-              <loanable-balance :loanable="loanable" />
+              <loanable-balance v-if="loanable.type == 'car'" :loanable="loanable" />
             </b-col>
           </b-row>
         </form-section>

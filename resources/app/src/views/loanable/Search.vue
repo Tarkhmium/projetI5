@@ -128,6 +128,7 @@
               />
               <div v-else class="loanable-card__image__loanable loanable-card__image--default">
                 <svg-car v-if="loanable.type == 'car'" />
+                <svg-bike v-else-if="loanable.type == 'bike'" />
               </div>
 
               <div class="loanable-card__image__user" v-if="loanable.owner">
@@ -176,6 +177,7 @@ import UserAvatar from "@/components/User/Avatar.vue";
 import ListIcon from "@/assets/svg/list.svg";
 import MapIcon from "@/assets/svg/map.svg";
 import CarIcon from "@/assets/svg/car.svg";
+import BikeIcon from "@/assets/svg/bike.svg";
 
 import { buildComputed } from "@/helpers";
 
@@ -191,6 +193,7 @@ export default {
     "svg-list": ListIcon,
     "svg-map": MapIcon,
     "svg-car": CarIcon,
+    "svg-bike": BikeIcon,
   },
   props: {
     view: {
@@ -223,7 +226,7 @@ export default {
     });
   },
   mounted() {
-    this.updateSelectedTypes(['car'], true);
+    this.updateSelectedTypes(['car', 'bike'], true);
   },
   computed: {
     ...buildComputed("loanable.search", [

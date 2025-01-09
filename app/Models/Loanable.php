@@ -6,6 +6,7 @@ use App\Calendar\AvailabilityHelper;
 use App\Exports\LoanableExport;
 use App\Transformers\LoanableTransformer;
 use App\Models\Car;
+use App\Models\Bike;
 use App\Models\Loan;
 use App\Models\Pricing;
 use App\Models\Report;
@@ -415,7 +416,7 @@ class Loanable extends BaseModel
             }
             $community = self::getCommunityForLoanBy($owner->user);
         }
-        if($community) {
+        if($community && $this->type === "car" || $this->type === "bike") {
             $pricing = $community->getPricingFor($this);
         } else {
             $pricing = null;
@@ -430,11 +431,15 @@ class Loanable extends BaseModel
 
         // evaluate a fictive loan to get the price per km
         $departureAt = new Carbon();
-        $car = Car::find($this->id)->toArray();
+        if ($this->type === "car") {
+            $loanable = Car::find($this->id)->toArray();
+        } else if ($this->type === "bike") {
+            $loanable = Bike::find($this->id)->toArray();
+        }
         $estimatedCost = $pricing->evaluateRule(
             1, // km
             0, // minutes
-            $car,
+            $loanable,
             (object) [
                 "days" => Loan::getCalendarDays($departureAt, $departureAt),
                 "start" => Pricing::dateToDataObject($departureAt),
@@ -453,8 +458,9 @@ class Loanable extends BaseModel
             "price" => $price,
             "insurance" => $insurance,
             "pricing" => $pricing->name,
-            "cost_per_km" => $car['cost_per_km'],
-            "cost_per_month" => $car['cost_per_month'],
+            "cost_per_km" => $loanable['cost_per_km'],
+            "cost_per_month" => $loanable['cost_per_month'],
+            "cost_per_hour" => $loanable['cost_per_hour'],
         ];
     }
 

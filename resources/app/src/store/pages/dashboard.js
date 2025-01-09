@@ -57,7 +57,7 @@ const actions = {
           order: "-updated_at",
           per_page: maxLoanableCount,
           fields: [
-            "name", "owner", "estimated_cost",
+            "name", "owner", "estimated_cost", "type",
             "!events",
             "image.*",
             "loans.*",

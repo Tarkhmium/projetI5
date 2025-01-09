@@ -20,7 +20,6 @@ class CreateRequest extends BaseRequest
             "location_description" => "present",
             "model" => "required",
             "name" => "required",
-            "position" => "required",
             "size" => "required",
         ];
 

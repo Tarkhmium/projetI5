@@ -12,8 +12,15 @@
 
         <b-col class="loanable-info-box__name"
           ><span>{{ name }}</span>
-           <small v-if="estimated_cost">{{ estimated_cost.cost_per_km | currency }}/km</small>
-           <small v-if="estimated_cost">{{ estimated_cost.cost_per_month | currency }}/mois</small>
+            <small v-if="estimated_cost && estimated_cost.cost_per_km > 0">
+              {{ estimated_cost.cost_per_km | currency }}/km
+            </small>
+            <small v-if="estimated_cost && estimated_cost.cost_per_month > 0">
+              {{ estimated_cost.cost_per_month | currency }}/mois
+            </small>
+            <small v-if="estimated_cost && estimated_cost.cost_per_hour > 0">
+              {{ estimated_cost.cost_per_hour | currency }}/heure
+            </small>
            <small class="mt-3" v-if="owner"><strong>Propriétaire: {{ owner.user.full_name }}</strong></small>
            <span v-if="show_community" class="loanable-info-box__community">
              <svg-community /> {{ community.name }}
