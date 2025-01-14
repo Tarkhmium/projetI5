@@ -94,6 +94,12 @@ export default {
       default: null,
     },
   },
+  data() {
+    return ({
+      loading: false,
+      errors: null
+    })
+  },
   computed: {
     aspectRatioStyle() {
       if (!this.previewAspectRatio) {
@@ -103,12 +109,6 @@ export default {
         aspectRatio: this.previewAspectRatio,
         objectFit: "cover",
       };
-    },
-    errors() {
-      return this.$store.state.images.errors;
-    },
-    loading() {
-      return !!this.$store.state.images.cancelToken;
     },
     validationState() {
       return !this.errors && ((this.required && !!this.value) || this.state);
@@ -143,24 +143,34 @@ export default {
       }
     },
     async uploadImage(fieldName, fileList) {
-      const formData = new FormData();
-      // remove any disabiguity digits at the end
-      fieldName = fieldName.replace(/(.*?)\d+/, '$1')
+      this.loading = true;
+      try {
+        const formData = new FormData();
+        // remove any disabiguity digits at the end
+        fieldName = fieldName.replace(/(.*?)\d+/, '$1')
 
-      if (!fileList.length) {
-        return null;
+        if (!fileList.length) {
+          return null;
+        }
+
+        Array.from(Array(fileList.length).keys()).map((x) =>
+          formData.append(fieldName, fileList[x], fileList[x].name)
+        );
+
+        formData.append("field", fieldName);
+
+        const image = await this.$store.dispatch("images/upload", formData);
+
+        this.$emit("input", image);
+      } catch (e) {
+        this.errors = e;
       }
 
-      Array.from(Array(fileList.length).keys()).map((x) =>
-        formData.append(fieldName, fileList[x], fileList[x].name)
-      );
+      if( this.$store.state.images.errors ) {
+        this.errors = this.$store.state.images.errors;
+      }
 
-      formData.append("field", fieldName);
-
-      const image = await this.$store.dispatch("images/upload", formData);
-
-      this.$emit("input", image);
-
+      this.loading = false;
       return image;
     },
   },
