@@ -245,7 +245,15 @@ export default new RestModule(
       await dispatch("update", { id: state.item.id, data: {
         ...state.item,
         // coowners must not be saved here but via add/removeCoowner
-        coowners: undefined
+        coowners: undefined,
+        // let the server asign ids to newly created reports
+        reports: state.item.reports.map(r =>
+          r.id.substring && r.id.substring(0,3) == 'new' ?
+          ({
+            ...r,
+            id: undefined
+          }) :
+        r)
       }, params });
     },
   }

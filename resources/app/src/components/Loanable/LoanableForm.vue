@@ -122,6 +122,24 @@
           <span> Sélectionnez un type de véhicule pour poursuivre la configuration. </span>
         </div>
 
+        <div class="form__section">
+          <h2>État du véhicule</h2>
+          <div v-if="lastReportDate" class="mb-4">
+            <small>Date de dernière modification : {{lastReportDate | datetime}}</small>
+          </div>
+          <form-section
+            v-for="location in reportLocations"
+            :key="location.slug"
+            toggleable
+            class="mt-2"
+            :section-title="location.label"
+            :header-level="3"
+            :inititally-visible="false"
+          >
+            <report-form :report="lastReportOfLocation(location.slug)" />
+          </form-section>
+        </div>
+
         <form-section
           toggleable
           class="mt-2"
@@ -191,6 +209,7 @@ import FormsImageUploader from "@/components/Forms/ImageUploader.vue";
 import LoanableBalance from "@/components/Loanable/Balance.vue";
 import CoownersForm from "@/components/Loanable/CoownersForm.vue";
 import FormSection from "@/components/Loanable/FormSection.vue";
+import ReportForm from "@/components/Loanable/ReportForm.vue";
 
 import FormLabelsMixin from "@/mixins/FormLabelsMixin";
 import UserMixin from "@/mixins/UserMixin";
@@ -208,6 +227,7 @@ export default {
     LoanableBalance,
     CoownersForm,
     FormSection,
+    ReportForm,
   },
   props: {
     center: {
@@ -282,6 +302,21 @@ export default {
       }
       this.$emit("submit", ...params);
     },
+    lastReportOfLocation(location) {
+      let reportsOfLocation = this.loanable.reports
+        .filter(r => r.location == location)
+        .toSorted((a,b) => a.updated_at < b.updated_at ? -1 : 1)
+      if( reportsOfLocation.length ) return reportsOfLocation[0]
+      else return {
+        location,
+        scratch: false,
+        bumps: false,
+        stain: false,
+        details: null,
+        loanable_id: this.loanable.id,
+        pictures: [],
+      }
+    },
   },
   computed: {
     hasBoroughs() {
@@ -341,6 +376,18 @@ export default {
         ...this.form.general.type.options,
       ];
     },
+    reportLocations() {
+      return Object.entries(locales.fr.reports.location.label).map(l => ({
+        slug: l[0],
+        label: l[1]
+      }))
+    },
+    lastReportDate() {
+      let reports = this.loanable.reports
+        .toSorted((a,b) => a.updated_at < b.updated_at ? -1 : 1)
+      if( reports.length ) return reports[0].updated_at
+      else return null
+    }
   },
   i18n: {
     messages: {

@@ -144,6 +144,8 @@ export default {
     },
     async uploadImage(fieldName, fileList) {
       const formData = new FormData();
+      // remove any disabiguity digits at the end
+      fieldName = fieldName.replace(/(.*?)\d+/, '$1')
 
       if (!fileList.length) {
         return null;
