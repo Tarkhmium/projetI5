@@ -29,6 +29,8 @@
       :value="report.pictures"
       @input="setPicture"
       @delete="removePicture"
+      remove-image-text="Supprimer"
+      placeholder="Ajouter une photo"
     />
 
   </b-form>

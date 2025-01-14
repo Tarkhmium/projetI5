@@ -6,18 +6,18 @@
     :description="description"
   >
     <b-row>
-      <b-col md="3" v-for="(picture, index) in value" :key="picture.id">
+      <b-col lg="3" v-for="(picture, index) in value" :key="picture.id">
         <figure class="preview">
           <a v-if="picture.sizes" :href="picture.url" target="_blank" :style="{aspectRatio: previewAspectRatio}">
             <img :src="picture.sizes.thumbnail" :style="[aspectRatioStyle]" />
           </a>
           <img v-else src="/loading.svg" />
-          <b-button variant="outline-info" @click="$emit('delete', index)">
-            <small>{{ removeImageText }}</small>
+          <b-button variant="link" @click="$emit('delete', index)">
+            {{ removeImageText }} <icons-trash />
           </b-button>
         </figure>
       </b-col>
-      <b-col md="3">
+      <b-col lg="3">
         <div v-if="loading">
           <img src="/loading.svg" />
         </div>
@@ -29,7 +29,7 @@
           :placeholder="placeholder"
           :name="field"
           :accept="accept.join(',')"
-          browse-text="Sélectionner"
+          browse-text="Téléverser"
           drop-placeholder="Déposer l'image ici..."
           @change="handleChange"
         />
@@ -42,8 +42,10 @@
 </template>
 
 <script>
+import IconsTrash from "@/assets/icons/trash.svg";
 export default {
   name: "MultipleImagesUploader",
+  components: {IconsTrash},
   props: {
     accept: {
       default: () => ["*.png", "*.jpg", "*.jpeg", "image/png", "image/jpg", "image/jpeg"],
@@ -172,16 +174,15 @@ export default {
 <style lang="scss">
 .multiple-images-uploader {
   width: 100%;
-  min-height: 200px;
+  min-height: 160px;
 
   .custom-file {
-    min-height: 180px;
+    min-height: 160px;
+    height: 100%;
   }
 
   .custom-file-label {
-    overflow: hidden;
-    height: calc(200px - 20px);
-    text-align: center;
+    height: calc(100% - 1.95rem);
 
     border: 1px dashed $light-grey;
 
@@ -196,16 +197,23 @@ export default {
     }
 
     &::after {
-      border-left: 0;
-      border-radius: 0.25rem;
       position: absolute;
-      bottom: 0.5rem;
+      bottom: -1.95rem;
       left: 0;
-      right: 0;
+      right: 19px;
       top: auto;
-      width: 50%;
-      min-width: 200px;
-      margin: 0 auto;
+      background: transparent;
+      text-align: right;
+      border-left: none;
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      height: 19px;
+      width: 19px;
+      bottom: -1.575rem;
+      right: 0;
+      background: url('/upload.svg') no-repeat;
     }
   }
 
@@ -215,12 +223,19 @@ export default {
 }
 
 .preview {
+  margin-bottom: 0;
   a {
     display: block;
     
   }
   img {
     max-width: 100%;
+  }
+  button {
+    width: 100%;
+    text-align: right;
+    color: black;
+    padding-right: 0;
   }
 }
 </style>
