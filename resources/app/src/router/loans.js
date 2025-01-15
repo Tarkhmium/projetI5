@@ -50,6 +50,8 @@ export default [
           "loanable.has_padlock",
           "loanable.location_description",
           "loanable.is_self_service",
+          "loanable.reports",
+          "loanable.reports.pictures",
           "bike.model",
           "bike.bike_type",
           "bike.size",

@@ -123,7 +123,7 @@
         </div>
 
         <div class="form__section">
-          <h2>État du véhicule</h2>
+          <h2 id="reports">État du véhicule</h2>
           <div v-if="lastReportDate" class="mb-4">
             <small>Date de dernière modification : {{lastReportDate | datetime}}</small>
           </div>

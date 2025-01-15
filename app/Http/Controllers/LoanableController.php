@@ -428,6 +428,8 @@ class LoanableController extends RestController
             "type",
             "image.*",
             "community.id",
+            "reports",
+            "reports.pictures",
             "coowners.user.id",
         ];
 
