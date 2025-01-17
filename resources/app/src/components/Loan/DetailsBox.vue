@@ -127,6 +127,16 @@
             </dd>
           </template>
         </dl>
+        <div v-if="loan.id && !isOwner">
+          <p>Si vous constatez que le véhicule présente un dommage non déclaré sur
+          cette fiche, vous pouvez déclarer un incident.</p>
+          <b-button variant="primary" class="w-100"
+            @click="addIncident('accident')"
+            :disabled="!hasReachedStep('takeover')"
+          >
+            Déclarer un incident
+          </b-button>
+        </div>
       </b-card-text>
     </b-card>
   </div>
@@ -218,9 +228,53 @@ export default {
     },
     reportsPictures() {
       return this.loanable.reports.flatMap(r => r.pictures)
-    }
+    },
   },
   methods: {
+    hasReachedStep(step) {
+      const { id, actions } = this.loan;
+      const intention = actions.find((a) => a.type === "intention");
+      const prePayment = actions.find((a) => a.type === "pre_payment");
+      const takeover = actions.find((a) => a.type === "takeover");
+      const handover = actions.find((a) => a.type === "handover");
+      const payment = actions.find((a) => a.type === "payment");
+
+      switch (step) {
+        case "creation":
+          return !!id;
+        case "intention":
+          return intention && !!intention.executed_at;
+        case "pre_payment":
+          return prePayment && !!prePayment.executed_at;
+        case "takeover":
+          return takeover && !!takeover.executed_at;
+        case "handover":
+          return handover && !!handover.executed_at;
+        case "payment":
+          return payment && !!payment.executed_at;
+        default:
+          return false;
+      }
+    },
+    addIncident(type) {
+      const handover = this.loan.actions.find((a) => a.type === "handover");
+
+      if (handover) {
+        const indexOfHandover = this.loan.actions.indexOf(handover);
+        this.loan.actions.splice(indexOfHandover, 0, {
+          status: "in_process",
+          incident_type: type,
+          type: "incident",
+          loan_id: this.loan.id,
+          reports: [],
+        });
+      }
+
+      setTimeout(() => {
+        const el = document.getElementById("loan-incident-new");
+        this.$scrollTo(el);
+      }, 10);
+    },
   },
   i18n: {
     messages: {

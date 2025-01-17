@@ -55,24 +55,18 @@ export default {
         { text: 'tache', value: 'stain' },
       ],
       nextPicture: null,
+      debounceUpdate: null,
     }
   },
   methods: {
     update(report) {
-      let reports = [...this.$store.state.loanables.item.reports]
-      if( this.report.id ){
-        // update existing report
-        reports = reports.map(r => r.id == this.report.id ? ({...r, ...report}) : r)
-      } else {
-        // create a new report
-        reports.push({
+      if( this.debounceUpdate ) clearTimeout(this.debounceUpdate);
+      this.debounceUpdate = setTimeout(() => {
+        this.$emit('update', {
           ...this.report,
           ...report,
-          id: 'new'+this._uid
         })
-      }
-      console.log('patch', reports)
-      this.$store.commit("loanables/patchItem", {reports});
+      }, 100)
     },
     checkDamages(list) {
       this.update({

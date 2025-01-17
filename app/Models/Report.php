@@ -15,8 +15,8 @@ class Report extends BaseModel
         "details" => ["nullable", "string"],
     ];
 
-    protected $fillable = ["location", "scratch", "bumps", "stain", "details"];
-    public $items = ["loanable"];
+    protected $fillable = ["location", "scratch", "bumps", "stain", "details", "loanable_id"];
+    public $items = ["loanable", "incident"];
 
     public $collections = ["pictures"];
     public $morphManys = ["pictures" => "imageable"];
@@ -31,6 +31,11 @@ class Report extends BaseModel
     public function loanable()
     {
         return $this->belongsTo(Loanable::class);
+    }
+
+    public function incident()
+    {
+        return $this->belongsTo(Incident::class);
     }
 
     // for automatic image thumbnail creation

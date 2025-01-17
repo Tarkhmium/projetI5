@@ -70,6 +70,8 @@ export default [
           "expenses.id",
           "expenses.amount",
           "expenses.tag",
+          "incidents.reports.*",
+          "incidents.reports.pictures",
         ].join(","),
       },
     },

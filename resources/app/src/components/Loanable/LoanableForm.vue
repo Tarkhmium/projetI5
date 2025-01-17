@@ -136,7 +136,10 @@
             :header-level="3"
             :inititally-visible="false"
           >
-            <report-form :report="lastReportOfLocation(location.slug)" />
+            <report-form
+              :report="lastReportOfLocation(location.slug)"
+              @update="updateReport"
+            />
           </form-section>
         </div>
 
@@ -316,6 +319,20 @@ export default {
         loanable_id: this.loanable.id,
         pictures: [],
       }
+    },
+    updateReport(report) {
+      let reports = [...this.$store.state.loanables.item.reports]
+      if( report.id ){
+        // update existing report
+        reports = reports.map(r => r.id == report.id ? ({...r, ...report}) : r)
+      } else {
+        // create a new report
+        reports.push({
+          ...report,
+          id: 'new'+this._uid
+        })
+      }
+      this.$store.commit("loanables/patchItem", {reports});
     },
   },
   computed: {

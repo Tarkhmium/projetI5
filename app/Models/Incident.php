@@ -14,6 +14,12 @@ class Incident extends Action
 
     protected $fillable = ["loan_id", "incident_type", "comments_on_incident"];
 
+    public $collections = ["reports"];
+    public function reports()
+    {
+        return $this->hasMany(Report::class, "incident_id");
+    }
+
     public static function boot()
     {
         parent::boot();

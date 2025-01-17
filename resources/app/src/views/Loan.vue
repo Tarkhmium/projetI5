@@ -144,9 +144,11 @@ export default {
     messages: {
       en: {
         ...locales.en.loans,
+        titles: locales.en.titles,
       },
       fr: {
         ...locales.fr.loans,
+        titles: locales.fr.titles,
       },
     },
   },
