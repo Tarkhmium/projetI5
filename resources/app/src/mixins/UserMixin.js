@@ -107,5 +107,8 @@ export default {
     userHasProofForCommunity(communityUser) {
       return communityUser?.proof?.length > 0;
     },
+    isOwnerOfLoanable(loanable) {
+      return loanable.owner?.user && this.user.id == loanable.owner.user.id
+    },
   },
 };

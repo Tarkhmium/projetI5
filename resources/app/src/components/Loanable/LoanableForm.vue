@@ -138,7 +138,41 @@
           >
             <report-form
               :report="lastReportOfLocation(location.slug)"
+              :incident="lastIncidentOfLocation(location.slug)"
               @update="updateReport"
+            />
+          </form-section>
+          <form-section
+            v-if="inProcessIncidents.length"
+            toggleable
+            class="mt-2"
+            section-title="Incidents en cours"
+            :header-level="3"
+            :inititally-visible="false"
+          >
+            <loan-incident-details
+              v-for="incident in inProcessIncidents"
+              :key="incident.id"
+              :action="incident"
+              :borrower-name="incident.loan.borrower_user_full_name"
+              class="loanable-form__incident in-process"
+              @resolve="resolveIncidentAndSave(incident, passes)"
+            />
+          </form-section>
+          <form-section
+            v-if="resolvedIncidents.length"
+            toggleable
+            class="mt-2"
+            section-title="Incidents résolus"
+            :header-level="3"
+            :inititally-visible="false"
+          >
+            <loan-incident-details
+              v-for="incident in resolvedIncidents"
+              :key="incident.id"
+              :action="incident"
+              :borrower-name="incident.loan.borrower_user_full_name"
+              class="loanable-form__incident completed"
             />
           </form-section>
         </div>
@@ -213,6 +247,7 @@ import LoanableBalance from "@/components/Loanable/Balance.vue";
 import CoownersForm from "@/components/Loanable/CoownersForm.vue";
 import FormSection from "@/components/Loanable/FormSection.vue";
 import ReportForm from "@/components/Loanable/ReportForm.vue";
+import LoanIncidentDetails from "@/components/Loan/IncidentDetails.vue";
 
 import FormLabelsMixin from "@/mixins/FormLabelsMixin";
 import UserMixin from "@/mixins/UserMixin";
@@ -231,6 +266,7 @@ export default {
     CoownersForm,
     FormSection,
     ReportForm,
+    LoanIncidentDetails,
   },
   props: {
     center: {
@@ -308,7 +344,8 @@ export default {
     lastReportOfLocation(location) {
       let reportsOfLocation = this.loanable.reports
         .filter(r => r.location == location)
-        .toSorted((a,b) => a.updated_at < b.updated_at ? -1 : 1)
+        .filter(r => !r.incident_id)
+        .toSorted((a,b) => a.updated_at < b.updated_at ? 1 : -1)
       if( reportsOfLocation.length ) return reportsOfLocation[0]
       else return {
         location,
@@ -320,6 +357,13 @@ export default {
         pictures: [],
       }
     },
+    lastIncidentOfLocation(location) {
+      let reportsOfLocation = this.loanable.reports
+        .filter(r => r.location == location)
+        .filter(r => r.incident && r.incident.status == "in_process")
+        .toSorted((a,b) => a.updated_at < b.updated_at ? 1 : -1)
+      if( reportsOfLocation.length ) return reportsOfLocation[0]
+    },
     updateReport(report) {
       let reports = [...this.$store.state.loanables.item.reports]
       if( report.id ){
@@ -329,10 +373,43 @@ export default {
         // create a new report
         reports.push({
           ...report,
-          id: 'new'+this._uid
+          id: 'new' + report.location + this._uid
         })
       }
       this.$store.commit("loanables/patchItem", {reports});
+    },
+    async resolveIncidentAndSave(incident, passes){
+      incident.loading = true;
+      await this.checkInvalidThenSubmit(passes);
+
+      // wait for save to be complete
+      const unwatch = this.$watch('$store.state.loanables.loaded', async () => {
+        unwatch();
+
+        // marke the incident as complete
+        await this.$store.dispatch("loans/completeAction", { action: incident });
+
+        // reload the loanable
+        await this.$store.dispatch(`loanables/retrieveOne`, {
+          id: this.loanable.id,
+          params: this.$route.meta.params,
+        });
+
+        incident.loading = false;
+      })
+    },
+    incidents(status) {
+      return this.loanable.reports.reduce((incidents, report) => {
+        if( report.incident && report.incident.status == status ) {
+          let index = incidents.findIndex(i => i.id == report.incident.id )
+          if( index == -1 ){
+            index = incidents.length
+            incidents.push({...report.incident, reports: []})
+          }
+          incidents[index].reports.push(report)
+        }
+        return incidents
+      }, [])
     },
   },
   computed: {
@@ -404,7 +481,13 @@ export default {
         .toSorted((a,b) => a.updated_at < b.updated_at ? -1 : 1)
       if( reports.length ) return reports[0].updated_at
       else return null
-    }
+    },
+    inProcessIncidents() {
+      return this.incidents("in_process")
+    },
+    resolvedIncidents() {
+      return this.incidents("completed")
+    },
   },
   i18n: {
     messages: {
@@ -420,3 +503,19 @@ export default {
   },
 };
 </script>
+<style scoped lang="scss">
+.form__section::v-deep h3.section-toggle {
+  font-size: 22px;
+}
+.loanable-form__incident {
+  border-bottom: 1px solid $locomotion-grey;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0
+  }
+}
+</style>

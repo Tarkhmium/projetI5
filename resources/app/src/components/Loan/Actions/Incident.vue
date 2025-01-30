@@ -108,25 +108,14 @@
         </div>
         <div v-else-if="!action.executed_at && !loanIsCanceled">
           <!-- Action has an id, hence not new, and it is not completed. -->
-          <loan-incident-details :action="action" :borrower="borrower" />
-
-          <div class="loan-actions-incident__buttons text-center" v-if="userRoles.includes('owner') || user.role === 'admin'">
-            <b-button
-              size="sm"
-              variant="success"
-              class="mr-3"
-              :disabled="actionLoading"
-              @click="completeAction"
-            >
-              Résoudre
-            </b-button>
+          <loan-incident-details :action="action" :borrower-name="borrower.user.name" />
           </div>
         </div>
         <div v-else-if="action.status === 'in_process' && loanIsCanceled">
           <p>L'emprunt a été annulé. Cette étape ne peut pas être complétée.</p>
         </div>
         <!-- Action has an id, hence not new, and it is completed. -->
-        <loan-incident-details v-else :action="action" :borrower="borrower" />
+        <loan-incident-details v-else :action="action" :borrower-name="borrower.user.name" />
       </b-collapse>
     </b-card-body>
   </b-card>

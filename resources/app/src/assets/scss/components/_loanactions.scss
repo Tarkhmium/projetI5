@@ -97,4 +97,31 @@
             flex-grow: 1;
         }
     }
+
+    &-incident {
+      position: relative;
+
+      &__status {
+        padding: 0 .625em;
+        line-height: 1.6em;
+        font-weight: bold;
+        border-radius: .1875em;
+        display: inline-block;
+        position: absolute;
+        right: 0;
+
+        &.warning {
+          background-color: #FFEFC8;
+        }
+        &.success {
+          background-color: #E5F5F0;
+        }
+      }
+
+      &__resolve {
+        position: relative;
+        left: 100%;
+        transform: translateX(-100%);
+      }
+    }
 }
