@@ -227,7 +227,7 @@ export default {
       } else return this.loanable.name;
     },
     reportsPictures() {
-      return this.loanable.reports.flatMap(r => r.pictures)
+      return this.loanable.reports?.flatMap(r => r.pictures)
     },
   },
   methods: {
