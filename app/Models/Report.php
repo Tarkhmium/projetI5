@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Image;
 use App\Models\Loanable;
+use Illuminate\Database\Eloquent\Builder;
 
 class Report extends BaseModel
 {
@@ -42,4 +43,14 @@ class Report extends BaseModel
     public static $sizes = [
         "thumbnail" => "256x@fit",
     ];
+
+    public function scopeAccessibleBy(Builder $query, $user)
+    {
+        if ($user->isAdmin()) {
+            return $query;
+        }
+        return $query->whereHas("loanable", function ($q) use ($user) {
+            return $q->accessibleBy($user);
+        });
+    }
 }
