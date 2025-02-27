@@ -95,7 +95,7 @@
         <div class="reports-pictures">
           <h5>État du véhicule</h5>
           <b-row>
-            <b-col md="3" v-for="picture in reportsPictures">
+            <b-col md="3" v-for="picture in reportsPictures" :key="picture.id">
               <figure>
                 <img :src="picture.sizes.thumbnail">
               </figure>

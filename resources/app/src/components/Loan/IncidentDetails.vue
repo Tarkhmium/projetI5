@@ -23,7 +23,7 @@
     </dl>
 
     <b-row v-if="reportPictures" class="loan-actions-incident__pictures">
-      <b-col md="2" v-for="picture in reportPictures">
+      <b-col md="2" v-for="picture in reportPictures" :key="picture.id">
         <figure>
           <a v-if="picture.sizes" :href="picture.url" target="_blank">
             <img :src="picture.sizes.thumbnail" />
