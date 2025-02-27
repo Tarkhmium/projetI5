@@ -614,9 +614,8 @@ class RestRepository
                         if (is_a($relation, MorphMany::class)) {
                             foreach ($ids as $id) {
                                 $item = $relatedClass->find($id);
-                                $relation->save($id);
+                                $relation->save($item);
                             }
-                            $relation->sync($ids);
                         } elseif (is_a($relation, HasMany::class)) {
                             $newItems = [];
                             foreach ($data[$field] as $element) {

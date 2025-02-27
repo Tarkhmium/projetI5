@@ -29,23 +29,22 @@ class CarRepository extends RestRepository
 
         $this->saveRelations($data);
 
-        $this->model->save();
-
-        
         if (sizeof($this->model->reports)) {
-            foreach($this->model->reports as $i => $report) {
-                // Save report pictures
-                $ids = [];
-                foreach($data['reports'][$i]['pictures'] as $j => $image) {
-                    $ids[] = $image['id'];
-                    $report->pictures()->save(Image::find($image['id']));
+            foreach($this->model->reports as $report) {
+                $reportRepo = new ReportRepository($report);
+                $data_report = array_first($data['reports'], function ($r) use ($report) {
+                    return array_key_exists('id', $r) && $r['id'] == $report->id;
+                });
+                if(!$data_report) {
+                    $data_report = array_first($data['reports'], function ($r) use ($report) {
+                        return !array_key_exists('id', $r) && $r['location'] == $report->location;
+                    });
                 }
-                // Remove old pictures
-                foreach( $report->pictures->whereNotIn('id', $ids) as $picture ){
-                    $picture->forceDelete();
-                }
+                if($data_report) $reportRepo->saveRelations($data_report);
             }
         }
+
+        $this->model->save();
 
         $className = get_class($this->model);
         $this->model = new $className();
