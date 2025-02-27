@@ -144,6 +144,7 @@ export default {
     },
     async uploadImage(fieldName, fileList) {
       this.loading = true;
+      let image;
       try {
         const formData = new FormData();
         // remove any disabiguity digits at the end
@@ -159,7 +160,7 @@ export default {
 
         formData.append("field", fieldName);
 
-        const image = await this.$store.dispatch("images/upload", formData);
+        image = await this.$store.dispatch("images/upload", formData);
 
         this.$emit("input", image);
       } catch (e) {
