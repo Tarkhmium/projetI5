@@ -60,13 +60,10 @@ export default {
   },
   methods: {
     update(report) {
-      if( this.debounceUpdate ) clearTimeout(this.debounceUpdate);
-      this.debounceUpdate = setTimeout(() => {
         this.$emit('update', {
           ...this.report,
           ...report,
         })
-      }, 100)
     },
     checkDamages(list) {
       this.update({
@@ -76,7 +73,10 @@ export default {
       })
     },
     setDetails(details) {
-      this.update({details})
+      if( this.debounceUpdate ) clearTimeout(this.debounceUpdate);
+      this.debounceUpdate = setTimeout(() => {
+        this.update({details})
+      }, 100)
     },
     setPicture(picture) {
       this.update({pictures: [...this.report.pictures, picture]})
