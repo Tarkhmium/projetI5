@@ -127,6 +127,7 @@
             </dd>
           </template>
         </dl>
+        <!-- désactivation des incidents le temps de trouver le bon process
         <div v-if="loan.id && !isOwner">
           <p>Si vous constatez que le véhicule présente un dommage non déclaré sur
           cette fiche, vous pouvez déclarer un incident.</p>
@@ -136,7 +137,7 @@
           >
             Déclarer un incident
           </b-button>
-        </div>
+        </div>-->
       </b-card-text>
     </b-card>
   </div>
