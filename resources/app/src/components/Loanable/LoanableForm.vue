@@ -122,8 +122,12 @@
           <span> Sélectionnez un type de véhicule pour poursuivre la configuration. </span>
         </div>
 
-        <div class="form__section">
-          <h2 id="reports">État du véhicule</h2>
+        <form-section
+          toggleable
+          class="mt-2"
+          section-title="État du véhicule"
+          :inititally-visible="false"
+        >
           <div v-if="lastReportDate" class="mb-4">
             <small>Date de dernière modification : {{lastReportDate | datetime}}</small>
           </div>
@@ -175,7 +179,7 @@
               class="loanable-form__incident completed"
             />
           </form-section>
-        </div>
+        </form-section>
 
         <form-section
           toggleable
