@@ -64,7 +64,7 @@
       </p>
       <p style="font-size:20px; text-align:center">
         Après la résolution, la description de l'incident ainsi que les photos
-        seront toujours visible dans la section "Incidents résolus".
+        seront toujours visibles dans la section "Incidents résolus".
       </p>
     </b-modal>
     <layout-loading v-if="action.loading" class="loading-indicator"></layout-loading>
