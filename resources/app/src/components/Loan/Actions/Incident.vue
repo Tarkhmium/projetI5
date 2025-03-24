@@ -109,7 +109,6 @@
         <div v-else-if="!action.executed_at && !loanIsCanceled">
           <!-- Action has an id, hence not new, and it is not completed. -->
           <loan-incident-details :action="action" :borrower-name="borrower.user.name" />
-          </div>
         </div>
         <div v-else-if="action.status === 'in_process' && loanIsCanceled">
           <p>L'emprunt a été annulé. Cette étape ne peut pas être complétée.</p>
