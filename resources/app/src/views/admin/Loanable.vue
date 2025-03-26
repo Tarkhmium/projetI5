@@ -169,8 +169,12 @@
             >
               <b-row>
                 <b-col lg="6">
-                  <forms-builder v-if="item.type == 'car'" :definition="form.costs.km" v-model="item" entity="cars"></forms-builder>
-                  <forms-builder v-else-if="item.type == 'bike'" :definition="form.costs.time" v-model="item" entity="bikes"></forms-builder>
+                  <forms-builder :definition="form.costs" v-model="item" :entity="item.type == 'car' ? 'cars' : 'bikes'">
+                <template v-if="item.type == 'car'" v-slot:cost_per_hour></template>
+                <template v-if="item.type == 'bike'" v-slot:cost_per_km></template>
+                <template v-if="item.type == 'bike'" v-slot:cost_per_month></template>
+                <template v-if="item.type == 'bike'" v-slot:owner_compensation></template>
+              </forms-builder>
                 </b-col>
                 <b-col lg="6">
                   <loanable-balance v-if="item.type == 'car' && item.balance" :loanable="item" />
@@ -446,6 +450,24 @@ export default {
       }
       this.$store.commit("loanables/patchItem", {reports});
     },
+  },
+  watch: {
+    // change default cost depending on the loanable type
+    "item.type"(value, old) {
+      if( old && old != this.item.type ){
+        if( this.item.type == 'car' ){
+          this.item.cost_per_hour = 0;
+          this.item.cost_per_km = 0.70;
+          this.item.cost_per_month = 30;
+          this.item.owner_compensation = 30;
+        } else {
+          this.item.cost_per_hour = 2;
+          this.item.cost_per_km = 0;
+          this.item.cost_per_month = 0;
+          this.item.owner_compensation = 0;
+        }
+      }
+    }
   },
   i18n: {
     messages: {

@@ -659,7 +659,7 @@ class LoanableController extends RestController
                 "cost_per_km" => 0.70,
                 "cost_per_month" => 30,
                 "owner_compensation" => 30,
-                "cost_per_hour" => 2.00,
+                "cost_per_hour" => 0,
             ],
             "form" => [
                 "general" => [
@@ -883,21 +883,17 @@ class LoanableController extends RestController
                     ],
                 ],
                 "costs" => [
-                    "km" => [
-                        "cost_per_km" => [
-                            "type" => "currency",
-                        ],
-                        "cost_per_month" => [
-                            "type" => "currency",
-                        ],
-                        "owner_compensation" => [
-                            "type" => "currency",
-                        ],
+                    "cost_per_km" => [
+                        "type" => "currency",
                     ],
-                    "time" => [
-                        "cost_per_hour" => [
-                            "type" => "currency",
-                        ],
+                    "cost_per_month" => [
+                        "type" => "currency",
+                    ],
+                    "owner_compensation" => [
+                        "type" => "currency",
+                    ],
+                    "cost_per_hour" => [
+                        "type" => "currency",
                     ],
                 ]
             ],

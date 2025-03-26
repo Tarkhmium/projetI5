@@ -199,8 +199,12 @@
         >
           <b-row>
             <b-col lg="6">
-              <forms-builder v-if="loanable.type == 'car'" :definition="form.costs.km" v-model="loanable" entity="cars"></forms-builder>
-              <forms-builder v-else-if="loanable.type == 'bike'" :definition="form.costs.time" v-model="loanable" entity="bikes"></forms-builder>
+              <forms-builder :definition="form.costs" v-model="loanable" :entity="loanable.type == 'car' ? 'cars' : 'bikes'">
+                <template v-if="loanable.type == 'car'" v-slot:cost_per_hour></template>
+                <template v-if="loanable.type == 'bike'" v-slot:cost_per_km></template>
+                <template v-if="loanable.type == 'bike'" v-slot:cost_per_month></template>
+                <template v-if="loanable.type == 'bike'" v-slot:owner_compensation></template>
+              </forms-builder>
             </b-col>
             <b-col lg="6">
               <loanable-balance v-if="loanable.type == 'car'" :loanable="loanable" />
