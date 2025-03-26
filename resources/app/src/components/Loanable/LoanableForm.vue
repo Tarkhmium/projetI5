@@ -132,6 +132,11 @@
           <div v-if="lastReportDate" class="mb-4">
             <small>Date de dernière modification : {{lastReportDate | datetime}}</small>
           </div>
+          <div v-if="loanable.report" class="mb-4">
+            <a :href="loanable.report.url" target="_blank">
+              Voir l'ancienne fiche état du véhicule du {{loanable.report.updated_at | datetime}}
+            </a>
+          </div>
           <form-section
             v-for="location in reportLocations"
             :key="location.slug"

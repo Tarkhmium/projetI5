@@ -111,13 +111,7 @@
                 <template v-slot:year_of_circulation></template>
                 <template v-slot:plate_number></template>
                 <template v-slot:is_value_over_fifty_thousand></template>
-                <template v-slot:report_template>
-                  <b-form-group>
-                    <a href="/fiche_etat_du_vehicule.pdf" download>
-                      {{ $i18n.t("cars.fields.report_download") }} <b-icon icon="download" />
-                    </a>
-                  </b-form-group>
-                </template>
+                <template v-slot:report_template></template>
               </forms-builder>
             </form-section>
            <form-section
@@ -139,6 +133,11 @@
            >
               <div v-if="lastReportDate" class="mb-4">
                 <small>Date de dernière modification : {{lastReportDate | datetime}}</small>
+              </div>
+              <div v-if="item.report" class="mb-4">
+                <a :href="item.report.url" target="_blank">
+                  Voir l'ancienne fiche état du véhicule du {{item.report.updated_at | datetime}}
+                </a>
               </div>
               <form-section
                 v-for="location in reportLocations"
