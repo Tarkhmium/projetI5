@@ -130,8 +130,13 @@
               <forms-builder :definition="form.bike" v-model="item" entity="bikes" />
             </form-section>
 
-            <div class="form__section" v-if="item.type === 'car'">
-              <h2 id="reports">État du véhicule</h2>
+            <form-section
+              v-if="item.type === 'car'"
+              toggleable
+              class="mt-2"
+              section-title="État du véhicule"
+              :inititally-visible="false"
+           >
               <div v-if="lastReportDate" class="mb-4">
                 <small>Date de dernière modification : {{lastReportDate | datetime}}</small>
               </div>
@@ -149,7 +154,7 @@
                   @update="updateReport"
                 />
               </form-section>
-            </div>
+            </form-section>
 
             <form-section
               v-if="item.owner && item.owner.user"
