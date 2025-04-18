@@ -22,6 +22,24 @@ body {
             padding-top: 45px;
             padding-bottom: 45px;
         }
+
+        &.with-tiled-bg {
+          background-image: url("/bg-tile.png");
+        }
+
+        &.green {
+          background-color: $locomotion-green;
+        }
+
+        &.centered {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
+        }
+    }
+
+    &__background {
+      background-color: $main-bg;
     }
 }
 
