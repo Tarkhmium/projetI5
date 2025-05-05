@@ -124,6 +124,7 @@
 
         <form-section
           v-if="loanable.type === 'car' && loanable.reports"
+          id="reports"
           toggleable
           class="mt-2"
           section-title="État du véhicule"
